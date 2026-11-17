@@ -27,6 +27,8 @@ public class GameMenu {
             // add play method.
         } else if (choice.equals("2")) {
             System.out.println(
+                    "------------------------------------------------------------------------------------------------");
+            System.out.println(
                     "Blackjack is a fast, social casino classic where players compete only against the dealer, not each other. The goal is simple: build a hand closer to 21 than the dealer without busting. With quick decisions, flexible Aces, and a mix of luck and strategy, it’s one of the easiest card games to learn - and one of the most replayable. ");
             System.out.println();
             System.out.println("52 cards, no jokers");
@@ -44,7 +46,8 @@ public class GameMenu {
                     "Dealer must hit until reaching 17 or higher.\r\n" + //
                     "\r\n" + //
                     "If the dealer busts (goes over 21), all remaining players win.");
-            System.out.println();
+            System.out.println(
+                    "------------------------------------------------------------------------------------------------");
 
             System.out.println("1: Play");
             System.out.println("3: ");
