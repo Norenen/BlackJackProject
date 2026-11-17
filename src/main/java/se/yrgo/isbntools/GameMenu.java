@@ -24,7 +24,9 @@ public class GameMenu {
                                 case "2" -> printRules();
                                 case "3" -> showStats();
                                 case "4" -> {
+                                        System.out.println("-------");
                                         System.out.println("Goodbye!");
+                                        System.out.println("-------");
                                         running = false;
                                 }
                                 default -> System.out.println("Invalid input! Try again.");
@@ -34,10 +36,12 @@ public class GameMenu {
                 }
         }
 
+        // Method for starting the game.
         private void play() {
 
         }
 
+        // Method for printing the menu.
         private void printMenu() {
 
                 System.out.println("Welcome to BlackJack! ");
@@ -47,9 +51,8 @@ public class GameMenu {
                 System.out.println("3: Show Stats");
                 System.out.println("4: Exit");
         }
-        // Reads the user input.
-        // if statement instead of switch
 
+        // Method for printing the rules.
         private void printRules() {
 
                 System.out.println(
@@ -59,7 +62,7 @@ public class GameMenu {
                 System.out.println();
                 System.out.println("52 cards, no jokers");
                 System.out.println("CARD VALUES!");
-                System.out.println(" Face Cards = 10\r\n" + //
+                System.out.println("Face Cards = 10\r\n" + //
                                 "\r\n" + //
                                 "Ace = 1 or 11\r\n" + //
                                 "\r\n" + //
@@ -76,6 +79,7 @@ public class GameMenu {
                                 "------------------------------------------------------------------------------------------------");
         }
 
+        // Method for showing your stats.
         private void showStats() {
 
         }

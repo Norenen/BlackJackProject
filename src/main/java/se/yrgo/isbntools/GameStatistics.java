@@ -1,5 +1,52 @@
 package se.yrgo.isbntools;
 
+/**
+ * @author Johan Norén
+ *         GameStatistics class for BlackJack
+ */
 public class GameStatistics {
+
+    private int wins = 0;
+    private int losses = 0;
+    private int pushes = 0;
+    private int blackjacks = 0;
+    private int winStreak = 0;
+    private int losStreak = 0;
+    private int busts = 0;
+    private int currentStreak = 0;
+    private int bestStreak = 0;
+
+    /**
+     * 
+     * @param outcome from Outcome enum.
+     */
+    public void stats(Outcome outcome) {
+        // Switch statement keeping track of statistics.
+        switch (outcome) {
+            case WIN:
+                wins++;
+                currentStreak++;
+            case LOSS:
+                losses++;
+                losStreak++;
+                currentStreak = 0;
+            case PUSH:
+                pushes++;
+            case BLACKJACK:
+                blackjacks++;
+                wins++;
+                currentStreak++;
+            case BUST:
+                losses++;
+                busts++;
+                currentStreak = 0;
+
+        }
+        // If your current streak is higher than your best streak, your current streak
+        // is your best streak.
+        if (bestStreak < currentStreak) {
+            bestStreak = currentStreak;
+        }
+    }
 
 }
