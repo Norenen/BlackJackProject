@@ -1,11 +1,18 @@
 package se.yrgo.isbntools;
 
+/**
+ * @author Johan Norén
+ * Game Menu for BlackJack
+ * 
+ */
 import java.util.*;
 
 public class GameMenu {
+    // Scanner to read terminal input.
     Scanner scanner = new Scanner(System.in);
 
-    public void startGame() {
+    // Method for the menu.
+    public void blackJackMenu() {
         System.out.println("Welcome to BlackJack! ");
         System.out.println("Select a choice! ");
         System.out.println("1: Play");
@@ -23,6 +30,5 @@ public class GameMenu {
 
         }
     }
-
 
 }
