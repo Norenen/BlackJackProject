@@ -85,4 +85,18 @@ public class GameStatistics {
         return bestStreak;
     }
 
+    public void printStats() {
+        int games = wins + losses + pushes;
+        System.out.println("---------- STATS ----------");
+        System.out.println("Games played: " + games);
+        System.out.println("Wins:         " + wins);
+        System.out.println("Losses:       " + losses);
+        System.out.println("Pushes:       " + pushes);
+        System.out.println("Blackjacks:   " + blackjacks);
+        System.out.println("Busts:        " + busts);
+        System.out.println("Win streak:   " + currentStreak);
+        System.out.println("Best streak:  " + bestStreak);
+        System.out.println("---------------------------");
+    }
+
 }
