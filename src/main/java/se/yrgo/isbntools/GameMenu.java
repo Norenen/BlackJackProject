@@ -38,7 +38,11 @@ public class GameMenu {
 
         // Method for starting the game.
         private void play() {
-
+                BlackJackGame game = new BlackJackGame(scanner);
+                Outcome outcome = game.playRound();
+                GameStatistics stats = new GameStatistics();
+                stats.stats(outcome);
+                System.out.println();
         }
 
         // Method for printing the menu.
@@ -81,6 +85,7 @@ public class GameMenu {
 
         // Method for showing your stats.
         private void showStats() {
-
+                GameStatistics stats = new GameStatistics();
+                stats.printStats();
         }
 }

@@ -18,5 +18,11 @@ public class Card {
     public Suit getSuit() {
         return suit;
     }
+
+    @Override
+    public String toString() {
+        return rank.getSymbol() + " of " + suit;
+    }
+
 }
 
