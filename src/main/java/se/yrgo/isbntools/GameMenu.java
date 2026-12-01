@@ -11,6 +11,14 @@ public class GameMenu {
         // Scanner to read terminal input.
         Scanner scanner = new Scanner(System.in);
 
+        // GameStatistics for calling on the Statistics.
+        private final GameStatistics stats;
+
+        // constructor.
+        public GameMenu(GameStatistics stats) {
+                this.stats = stats;
+        }
+
         // Method for the menu.
         public void blackJackMenu() {
                 boolean running = true;
@@ -22,7 +30,7 @@ public class GameMenu {
                         switch (choice) {
                                 case "1" -> play();
                                 case "2" -> printRules();
-                                case "3" -> showStats();
+                                case "3" -> showStatistics();
                                 case "4" -> {
                                         System.out.println("-------");
                                         System.out.println("Goodbye!");
@@ -80,7 +88,10 @@ public class GameMenu {
         }
 
         // Method for showing your stats.
-        private void showStats() {
-
+        private void showStatistics() {
+                System.out.println("=== Statistics ===");
+                System.out.println("Best Streak: " + stats.getBestStreak());
+                System.out.println("Wins: " + stats.getWins());
+                System.out.println("Losses: " + stats.getLosses());
         }
 }
