@@ -49,4 +49,40 @@ public class GameStatistics {
         }
     }
 
+    public int getWins() {
+        return wins;
+    }
+
+    public int getLosses() {
+        return losses;
+    }
+
+    public int getPushes() {
+        return pushes;
+    }
+
+    public int getBlackjacks() {
+        return blackjacks;
+    }
+
+    public int getWinStreak() {
+        return winStreak;
+    }
+
+    public int getLosStreak() {
+        return losStreak;
+    }
+
+    public int getBusts() {
+        return busts;
+    }
+
+    public int getCurrentStreak() {
+        return currentStreak;
+    }
+
+    public int getBestStreak() {
+        return bestStreak;
+    }
+
 }
