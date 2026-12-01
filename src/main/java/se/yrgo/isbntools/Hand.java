@@ -12,7 +12,7 @@ public class Hand {
         cards = new ArrayList<>();
     }
 
-    // Lägger till ett kort i handen
+    // Lägger till ett kort
     public void addCard(Card card) {
         cards.add(card);
     }
@@ -23,14 +23,45 @@ public class Hand {
         int aces = 0;
 
         for (Card card : cards) {
-            total += card.getValue();
-
-            if (card.isAce()) {
-                aces++;
+            switch (card.getRank()) {
+                case ACE:
+                    total += 11;
+                    aces++;
+                    break;
+                case TWO:
+                    total += 2;
+                    break;
+                case THREE:
+                    total += 3;
+                    break;
+                case FOUR:
+                    total += 4;
+                    break;
+                case FIVE:
+                    total += 5;
+                    break;
+                case SIX:
+                    total += 6;
+                    break;
+                case SEVEN:
+                    total += 7;
+                    break;
+                case EIGHT:
+                    total += 8;
+                    break;
+                case NINE:
+                    total += 9;
+                    break;
+                case TEN:
+                case JACK:
+                case QUEEN:
+                case KING:
+                    total += 10;
+                    break;
             }
         }
 
-        // Ändra ess från 11 till 1 om totalen är över 21
+        // Ändrar ess från 11 till 1 vid behov
         while (total > 21 && aces > 0) {
             total -= 10;
             aces--;
@@ -39,22 +70,27 @@ public class Hand {
         return total;
     }
 
-    // Kontrollerar om handen har Blackjack
+    // Alternativt metodnamn för kompatibilitet
+    public int getTotal() {
+        return getValue();
+    }
+
+    // Kontrollerar Blackjack
     public boolean isBlackjack() {
         return cards.size() == 2 && getValue() == 21;
     }
 
-    // Kontrollerar om spelaren har över 21
+    // Kontrollerar om handen har över 21
     public boolean isBust() {
         return getValue() > 21;
     }
 
-    // Tar bort alla kort inför en ny omgång
+    // Tömmer handen
     public void clear() {
         cards.clear();
     }
 
-    // Returnerar antalet kort i handen
+    // Returnerar antalet kort
     public int getCardCount() {
         return cards.size();
     }
@@ -64,7 +100,6 @@ public class Hand {
         return List.copyOf(cards);
     }
 
-    // Visar korten i handen
     @Override
     public String toString() {
         return cards.toString();
