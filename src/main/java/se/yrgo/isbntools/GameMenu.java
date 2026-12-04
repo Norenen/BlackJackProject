@@ -46,7 +46,10 @@ public class GameMenu {
 
         // Method for starting the game.
         private void play() {
-
+                BlackJackGame game = new BlackJackGame(scanner);
+                Outcome outcome = game.playRound();
+                stats.stats(outcome);
+                System.out.println();
         }
 
         // Method for printing the menu.

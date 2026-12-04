@@ -53,6 +53,8 @@ public class GameStatisticsTest {
 
         assertEquals(1, statistics.getCurrentStreak());
         assertEquals(2, statistics.getBestStreak());
+        assertEquals(1, statistics.getWinStreak());
+        assertEquals(0, statistics.getLosStreak());
     }
 
     @Test
@@ -65,6 +67,8 @@ public class GameStatisticsTest {
                 () -> assertEquals(1, statistics.getBlackjacks()),
                 () -> assertEquals(1, statistics.getWins()),
                 () -> assertEquals(1, statistics.getCurrentStreak()),
+                () -> assertEquals(1, statistics.getWinStreak()),
+                () -> assertEquals(0, statistics.getLosStreak()),
                 () -> assertEquals(1, statistics.getBestStreak()));
     }
 
@@ -77,6 +81,7 @@ public class GameStatisticsTest {
         assertAll(
                 () -> assertEquals(1, statistics.getBusts()),
                 () -> assertEquals(1, statistics.getLosses()),
+                () -> assertEquals(1, statistics.getLosStreak()),
                 () -> assertEquals(0, statistics.getCurrentStreak()));
     }
 }

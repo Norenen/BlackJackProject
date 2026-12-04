@@ -1,8 +1,8 @@
 package se.yrgo.isbntools;
 
 /**
- * @author Johan Norén
- *         GameStatistics class for BlackJack
+ * 
+ * GameStatistics class for BlackJack
  */
 public class GameStatistics {
 
@@ -21,26 +21,39 @@ public class GameStatistics {
      * @param outcome from Outcome enum.
      */
     public void stats(Outcome outcome) {
-        // Switch statement keeping track of statistics.
         switch (outcome) {
-            case WIN:
+            case WIN -> {
                 wins++;
-                currentStreak++;
-            case LOSS:
+                winStreak++;
+                losStreak = 0;
+                currentStreak = winStreak;
+            }
+            case LOSS -> {
                 losses++;
                 losStreak++;
+                winStreak = 0;
                 currentStreak = 0;
-            case PUSH:
+            }
+            case PUSH -> {
                 pushes++;
-            case BLACKJACK:
+                winStreak = 0;
+                losStreak = 0;
+                currentStreak = 0;
+            }
+            case BLACKJACK -> {
                 blackjacks++;
                 wins++;
-                currentStreak++;
-            case BUST:
+                winStreak++;
+                losStreak = 0;
+                currentStreak = winStreak;
+            }
+            case BUST -> {
                 losses++;
                 busts++;
+                losStreak++;
+                winStreak = 0;
                 currentStreak = 0;
-
+            }
         }
         // If your current streak is higher than your best streak, your current streak
         // is your best streak.
@@ -48,6 +61,8 @@ public class GameStatistics {
             bestStreak = currentStreak;
         }
     }
+
+    // <<<<<<<HEAD
 
     public int getWins() {
         return wins;
@@ -84,6 +99,8 @@ public class GameStatistics {
     public int getBestStreak() {
         return bestStreak;
     }
+
+    // =======>>>>>>>origin/feature/arisa
 
     public void printStats() {
         int games = wins + losses + pushes;
