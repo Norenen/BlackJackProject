@@ -3,21 +3,47 @@ package se.yrgo.isbntools;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Represents a hand of cards in the Blackjack game.
+ * Calculates hand values and checks for Blackjack and bust.
+ */
 public class Hand {
 
+    /**
+     * The cards currently held in the hand.
+     */
     private final List<Card> cards;
 
-    // Skapar en tom hand
+    /**
+     * Creates an empty hand.
+     */
     public Hand() {
         cards = new ArrayList<>();
     }
 
-    // Lägger till ett kort
+    /**
+     * Adds a card to the hand.
+     *
+     * @param card the card to add
+     * @throws IllegalArgumentException if the card or its
+     *         rank or suit is null
+     */
     public void addCard(Card card) {
+        if (card == null || card.getRank() == null
+                || card.getSuit() == null) {
+            throw new IllegalArgumentException("Ogiltigt kort");
+        }
+
         cards.add(card);
     }
 
-    // Räknar ut handens totala poäng
+    /**
+     * Calculates the total value of the hand.
+     * Aces are counted as 11 or 1 to avoid busting
+     * whenever possible.
+     *
+     * @return the total value of the hand
+     */
     public int getValue() {
         int total = 0;
         int aces = 0;
@@ -61,7 +87,7 @@ public class Hand {
             }
         }
 
-        // Ändrar ess från 11 till 1 vid behov
+        // Reduce the value of Aces when necessary.
         while (total > 21 && aces > 0) {
             total -= 10;
             aces--;
@@ -70,36 +96,64 @@ public class Hand {
         return total;
     }
 
-    // Alternativt metodnamn för kompatibilitet
+    /**
+     * Returns the total value of the hand.
+     * Maintained for compatibility with the game logic.
+     *
+     * @return the total value
+     */
     public int getTotal() {
         return getValue();
     }
 
-    // Kontrollerar Blackjack
+    /**
+     * Checks whether the hand contains a natural Blackjack.
+     *
+     * @return true if two cards have a total value of 21
+     */
     public boolean isBlackjack() {
         return cards.size() == 2 && getValue() == 21;
     }
 
-    // Kontrollerar om handen har över 21
+    /**
+     * Checks whether the hand exceeds 21.
+     *
+     * @return true if the hand is bust
+     */
     public boolean isBust() {
         return getValue() > 21;
     }
 
-    // Tömmer handen
+    /**
+     * Removes all cards from the hand.
+     */
     public void clear() {
         cards.clear();
     }
 
-    // Returnerar antalet kort
+    /**
+     * Returns the number of cards in the hand.
+     *
+     * @return the number of cards
+     */
     public int getCardCount() {
         return cards.size();
     }
 
-    // Returnerar korten utan att tillåta ändringar
+    /**
+     * Returns an unmodifiable copy of the cards.
+     *
+     * @return an unmodifiable list of cards
+     */
     public List<Card> getCards() {
         return List.copyOf(cards);
     }
 
+    /**
+     * Returns a string representation of the hand.
+     *
+     * @return the cards as a string
+     */
     @Override
     public String toString() {
         return cards.toString();
