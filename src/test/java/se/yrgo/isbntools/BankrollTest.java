@@ -51,4 +51,70 @@ public class BankrollTest {
         assertThrows(IllegalArgumentException.class,
                 () -> bankroll.addWinnings(-100));
     }
+
+    @Test
+    public void testZeroStartingBalance() {
+        Bankroll bankroll = new Bankroll(0);
+        assertEquals(0, bankroll.getBalance(), 0.001);
+    }
+
+    @Test
+    public void testNonFiniteStartingBalance() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new Bankroll(Double.NaN));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> new Bankroll(Double.POSITIVE_INFINITY));
+    }
+
+    @Test
+    public void testInvalidBetAmounts() {
+        Bankroll bankroll = new Bankroll(1000);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> bankroll.placeBet(-100));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> bankroll.placeBet(0));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> bankroll.placeBet(Double.NaN));
+
+        assertEquals(1000, bankroll.getBalance(), 0.001);
+    }
+
+    @Test
+    public void testBetEntireBalance() {
+        Bankroll bankroll = new Bankroll(1000);
+
+        bankroll.placeBet(1000);
+
+        assertEquals(0, bankroll.getBalance(), 0.001);
+    }
+
+    @Test
+    public void testInvalidWinningAmounts() {
+        Bankroll bankroll = new Bankroll(1000);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> bankroll.addWinnings(0));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> bankroll.addWinnings(Double.NaN));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> bankroll.addWinnings(Double.POSITIVE_INFINITY));
+
+        assertEquals(1000, bankroll.getBalance(), 0.001);
+    }
+
+    @Test
+    public void testBalanceOverflow() {
+        Bankroll bankroll = new Bankroll(Double.MAX_VALUE);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> bankroll.addWinnings(Double.MAX_VALUE));
+
+        assertEquals(Double.MAX_VALUE, bankroll.getBalance());
+    }
 }
