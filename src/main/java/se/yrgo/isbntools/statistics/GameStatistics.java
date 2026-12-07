@@ -3,8 +3,8 @@ package se.yrgo.isbntools.statistics;
 import se.yrgo.isbntools.model.Outcome;
 
 /**
- * @author Johan Norén
- *         GameStatistics class for BlackJack
+ * 
+ * GameStatistics class for BlackJack
  */
 public class GameStatistics {
 
@@ -23,32 +23,81 @@ public class GameStatistics {
      * @param outcome from Outcome enum.
      */
     public void stats(Outcome outcome) {
-        // Switch statement keeping track of statistics.
         switch (outcome) {
-            case WIN:
+            case WIN -> {
                 wins++;
-                currentStreak++;
-            case LOSS:
+                winStreak++;
+                losStreak = 0;
+                currentStreak = winStreak;
+            }
+            case LOSS -> {
                 losses++;
                 losStreak++;
+                winStreak = 0;
                 currentStreak = 0;
-            case PUSH:
+            }
+            case PUSH -> {
                 pushes++;
-            case BLACKJACK:
+                winStreak = 0;
+                losStreak = 0;
+                currentStreak = 0;
+            }
+            case BLACKJACK -> {
                 blackjacks++;
                 wins++;
-                currentStreak++;
-            case BUST:
+                winStreak++;
+                losStreak = 0;
+                currentStreak = winStreak;
+            }
+            case BUST -> {
                 losses++;
                 busts++;
+                losStreak++;
+                winStreak = 0;
                 currentStreak = 0;
-
+            }
         }
         // If your current streak is higher than your best streak, your current streak
         // is your best streak.
         if (bestStreak < currentStreak) {
             bestStreak = currentStreak;
         }
+    }
+
+    public int getWins() {
+        return wins;
+    }
+
+    public int getLosses() {
+        return losses;
+    }
+
+    public int getPushes() {
+        return pushes;
+    }
+
+    public int getBlackjacks() {
+        return blackjacks;
+    }
+
+    public int getWinStreak() {
+        return winStreak;
+    }
+
+    public int getLosStreak() {
+        return losStreak;
+    }
+
+    public int getBusts() {
+        return busts;
+    }
+
+    public int getCurrentStreak() {
+        return currentStreak;
+    }
+
+    public int getBestStreak() {
+        return bestStreak;
     }
 
     public void printStats() {
