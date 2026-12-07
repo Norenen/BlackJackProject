@@ -11,6 +11,14 @@ public class GameMenu {
         // Scanner to read terminal input.
         Scanner scanner = new Scanner(System.in);
 
+        // GameStatistics for calling on the Statistics.
+        private final GameStatistics stats;
+
+        // constructor.
+        public GameMenu(GameStatistics stats) {
+                this.stats = stats;
+        }
+
         // Method for the menu.
         public void blackJackMenu() {
                 boolean running = true;
@@ -24,9 +32,9 @@ public class GameMenu {
                                 case "2" -> printRules();
                                 case "3" -> showStats();
                                 case "4" -> {
-                                        System.out.println("-------");
+                                        System.out.println("---------------------------");
                                         System.out.println("Goodbye!");
-                                        System.out.println("-------");
+                                        System.out.println("---------------------------");
                                         running = false;
                                 }
                                 default -> System.out.println("Invalid input! Try again.");
@@ -40,7 +48,6 @@ public class GameMenu {
         private void play() {
                 BlackJackGame game = new BlackJackGame(scanner);
                 Outcome outcome = game.playRound();
-                GameStatistics stats = new GameStatistics();
                 stats.stats(outcome);
                 System.out.println();
         }
@@ -85,7 +92,6 @@ public class GameMenu {
 
         // Method for showing your stats.
         private void showStats() {
-                GameStatistics stats = new GameStatistics();
                 stats.printStats();
         }
 }
