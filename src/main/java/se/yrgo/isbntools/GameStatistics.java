@@ -62,8 +62,6 @@ public class GameStatistics {
         }
     }
 
-    // <<<<<<<HEAD
-
     public int getWins() {
         return wins;
     }
@@ -99,8 +97,6 @@ public class GameStatistics {
     public int getBestStreak() {
         return bestStreak;
     }
-
-    // =======>>>>>>>origin/feature/arisa
 
     public void printStats() {
         int games = wins + losses + pushes;
