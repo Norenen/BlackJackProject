@@ -1,5 +1,6 @@
 package se.yrgo.isbntools;
 
+import se.yrgo.isbntools.statistics.GameStatistics;
 import se.yrgo.isbntools.ui.GameMenu;
 
 public class Main {

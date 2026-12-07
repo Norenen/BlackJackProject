@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
+import se.yrgo.isbntools.model.Outcome;
+import se.yrgo.isbntools.statistics.GameStatistics;
 
 public class GameStatisticsTest {
 
