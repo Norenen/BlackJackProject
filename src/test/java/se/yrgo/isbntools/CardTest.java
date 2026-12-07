@@ -2,6 +2,9 @@ package se.yrgo.isbntools;
 
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
+import se.yrgo.isbntools.model.Card;
+import se.yrgo.isbntools.model.Rank;
+import se.yrgo.isbntools.model.Suit;
 
 class CardTest {
 

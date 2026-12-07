@@ -1,4 +1,6 @@
-package se.yrgo.isbntools;
+package se.yrgo.isbntools.statistics;
+
+import se.yrgo.isbntools.model.Outcome;
 
 /**
  * @author Johan Norén

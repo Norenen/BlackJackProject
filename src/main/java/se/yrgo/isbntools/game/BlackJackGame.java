@@ -1,4 +1,9 @@
-package se.yrgo.isbntools;
+package se.yrgo.isbntools.game;
+
+import se.yrgo.isbntools.model.Outcome;
+import se.yrgo.isbntools.model.Card;
+import se.yrgo.isbntools.model.Deck;
+import se.yrgo.isbntools.model.Hand;
 
 import java.util.Scanner;
 

@@ -1,4 +1,4 @@
-package se.yrgo.isbntools;
+package se.yrgo.isbntools.model;
 
 import java.util.ArrayList;
 import java.util.List;

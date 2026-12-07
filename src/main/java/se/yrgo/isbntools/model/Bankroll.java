@@ -1,5 +1,5 @@
 
-package se.yrgo.isbntools;
+package se.yrgo.isbntools.model;
 
 /**
  * Manages the player's balance, bets and winnings

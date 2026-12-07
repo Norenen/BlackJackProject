@@ -1,6 +1,8 @@
 package se.yrgo.isbntools;
 
 import org.junit.jupiter.api.Test;
+import se.yrgo.isbntools.model.Bankroll;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class BankrollTest {
