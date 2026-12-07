@@ -1,4 +1,4 @@
-package se.yrgo.isbntools;
+package se.yrgo.isbntools.model;
 
 public class Card {
 

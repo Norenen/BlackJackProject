@@ -1,5 +1,5 @@
 
-package se.yrgo.isbntools;
+package se.yrgo.isbntools.model;
 
 /**
  * Represents a player in the Blackjack game.

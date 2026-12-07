@@ -1,6 +1,7 @@
 package se.yrgo.isbntools;
 
 import org.junit.jupiter.api.Test;
+import se.yrgo.isbntools.model.Deck;
 
 public class DeckTest {
 

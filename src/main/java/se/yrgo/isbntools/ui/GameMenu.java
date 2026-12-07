@@ -1,10 +1,14 @@
-package se.yrgo.isbntools;
+package se.yrgo.isbntools.ui;
 
 /**
  * @author Johan Norén
  * Game Menu for BlackJack
  * 
  */
+import se.yrgo.isbntools.model.Outcome;
+import se.yrgo.isbntools.game.BlackJackGame;
+import se.yrgo.isbntools.statistics.GameStatistics;
+
 import java.util.*;
 
 public class GameMenu {
