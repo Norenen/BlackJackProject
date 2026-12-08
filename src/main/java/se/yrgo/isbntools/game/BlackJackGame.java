@@ -1,23 +1,47 @@
 package se.yrgo.isbntools.game;
 
-import se.yrgo.isbntools.model.Outcome;
 import se.yrgo.isbntools.model.Card;
 import se.yrgo.isbntools.model.Deck;
 import se.yrgo.isbntools.model.Hand;
+import se.yrgo.isbntools.model.Outcome;
 
 import java.util.Scanner;
 
 /**
- * Plays one round of BlackJack and returns the Outcome for the player.
+ * Manages the flow and rules of a single round of Blackjack via a console interface.
+ * Handles dealing cards, natural Blackjack checks, player hit/stand decisions,
+ * dealer actions, and determining the final {@link Outcome}.
  */
 public class BlackJackGame {
 
     private final Scanner scanner;
 
+    /**
+     * Constructs a new {@code BlackJackGame} using the specified {@link Scanner}
+     * to read player input from the console.
+     *
+     * @param scanner the {@link Scanner} instance used for user input
+     */
     public BlackJackGame(Scanner scanner) {
         this.scanner = scanner;
     }
 
+    /**
+     * Plays one complete round of Blackjack and returns the resulting {@link Outcome} for the player.
+     * <p>
+     * The round follows standard Blackjack rules:
+     * <ul>
+     *   <li>Creates and shuffles a fresh {@link Deck}, then deals two cards each to the player and dealer.</li>
+     *   <li>Checks for natural Blackjacks before allowing player actions.</li>
+     *   <li>Prompts the player to Hit ({@code H}) or Stand ({@code S}) until they stand or bust.</li>
+     *   <li>Plays the dealer's turn automatically, drawing cards until reaching a total of at least 17.</li>
+     *   <li>Compares final totals to determine the winner.</li>
+     * </ul>
+     *
+     * @return the {@link Outcome} of the round from the player's perspective
+     *         ({@link Outcome#BLACKJACK}, {@link Outcome#WIN}, {@link Outcome#LOSS},
+     *         {@link Outcome#BUST}, or {@link Outcome#PUSH})
+     */
     public Outcome playRound() {
         Deck deck = new Deck();
         deck.shuffle();
