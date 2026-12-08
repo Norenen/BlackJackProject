@@ -4,16 +4,21 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Represents a standard deck of playing cards containing all combinations of {@link Suit} and {@link Rank}.
+ * Supports shuffling, drawing cards, and checking the remaining deck size.
+ */
 public class Deck {
 
-    // The collection of cards
     private final List<Card> cards;
 
-    // Constructor: creates the deck
+    /**
+     * Constructs a new, unshuffled {@code Deck} populated with one {@link Card}
+     * for every combination of {@link Suit} and {@link Rank}.
+     */
     public Deck() {
         cards = new ArrayList<>();
 
-        // One card for every combination of suit and rank
         for (Suit suit : Suit.values()) {
             for (Rank rank : Rank.values()) {
                 cards.add(new Card(rank, suit));
@@ -21,12 +26,19 @@ public class Deck {
         }
     }
 
-    // Shuffles the cards
+    /**
+     * Randomly shuffles the remaining cards in this deck.
+     */
     public void shuffle() {
         Collections.shuffle(cards);
     }
 
-    // Draws and removes one card
+    /**
+     * Draws and removes the top (last) card from this deck.
+     *
+     * @return the drawn {@link Card}
+     * @throws IllegalStateException if the deck is empty and no cards remain to be drawn
+     */
     public Card drawCard() {
         if (cards.isEmpty()) {
             throw new IllegalStateException("The deck is empty!");
@@ -35,7 +47,11 @@ public class Deck {
         return cards.removeLast();
     }
 
-    // Returns the number of cards left
+    /**
+     * Returns the number of cards currently remaining in this deck.
+     *
+     * @return the remaining card count
+     */
     public int size() {
         return cards.size();
     }
