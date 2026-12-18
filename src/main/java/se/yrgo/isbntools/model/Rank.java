@@ -41,8 +41,16 @@ public enum Rank {
      *
      * @param symbol the short display symbol for the rank (e.g., {@code "A"}, {@code "10"}, {@code "K"})
      * @param value  the point value of the rank in Blackjack
+     * @throws IllegalArgumentException if the symbol is null or blank, or the value is outside 1-11
      */
     Rank(String symbol, int value) {
+        // These checks run when the enum is loaded, so a typo in a constant above is caught at once
+        if (symbol == null || symbol.isBlank()) {
+            throw new IllegalArgumentException("Rank symbol must not be null or blank");
+        }
+        if (value < 1 || value > 11) {
+            throw new IllegalArgumentException("Rank value must be between 1 and 11, was " + value);
+        }
         this.symbol = symbol;
         this.value = value;
     }
@@ -64,5 +72,25 @@ public enum Rank {
      */
     public int getValue() {
         return value;
+    }
+
+    /**
+     * Finds the rank that has the given display symbol, ignoring case and surrounding spaces.
+     *
+     * @param symbol the symbol to look up (e.g., {@code "k"} or {@code "10"})
+     * @return the matching {@code Rank}
+     * @throws IllegalArgumentException if the symbol is {@code null} or matches no rank
+     */
+    public static Rank fromSymbol(String symbol) {
+        if (symbol == null) {
+            throw new IllegalArgumentException("Symbol must not be null");
+        }
+        String wanted = symbol.trim();
+        for (Rank rank : values()) { // values() returns all 13 constants
+            if (rank.symbol.equalsIgnoreCase(wanted)) {
+                return rank;
+            }
+        }
+        throw new IllegalArgumentException("No rank with symbol: " + symbol);
     }
 }

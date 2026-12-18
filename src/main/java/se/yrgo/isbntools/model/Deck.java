@@ -21,7 +21,7 @@ public class Deck {
 
         for (Suit suit : Suit.values()) {
             for (Rank rank : Rank.values()) {
-                cards.add(new Card(rank, suit));
+                cards.add(new Card(rank, suit)); // Card's constructor validates rank and suit
             }
         }
     }
@@ -30,7 +30,7 @@ public class Deck {
      * Randomly shuffles the remaining cards in this deck.
      */
     public void shuffle() {
-        Collections.shuffle(cards);
+        Collections.shuffle(cards); // does nothing harmful on an empty deck, so no check needed
     }
 
     /**
@@ -40,11 +40,12 @@ public class Deck {
      * @throws IllegalStateException if the deck is empty and no cards remain to be drawn
      */
     public Card drawCard() {
-        if (cards.isEmpty()) {
-            throw new IllegalStateException("The deck is empty!");
+        if (isEmpty()) {
+            throw new IllegalStateException("Cannot draw a card: the deck is empty");
         }
 
-        return cards.removeLast();
+        // remove(index) works on every Java version, unlike removeLast() which needs Java 21+
+        return cards.remove(cards.size() - 1);
     }
 
     /**
@@ -54,5 +55,15 @@ public class Deck {
      */
     public int size() {
         return cards.size();
+    }
+
+    /**
+     * Checks whether this deck has any cards left.
+     * Lets callers check first instead of catching an exception.
+     *
+     * @return {@code true} if no cards remain
+     */
+    public boolean isEmpty() {
+        return cards.isEmpty();
     }
 }
